@@ -1,0 +1,14 @@
+:root {
+  --color-primary: rgba(204, 49, 45, 1);
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-text: rgba(26, 24, 20, 1);
+
+  --color-bg: rgba(247, 247, 247, 1);
+
+  --color-divider: rgba(235, 235, 235, 1);
+
+  --font-family: "Vazirmatn", sans-serif;
+}
