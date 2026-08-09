@@ -9,6 +9,19 @@
   --color-bg: rgba(247, 247, 247, 1);
 
   --color-divider: rgba(235, 235, 235, 1);
+  --color-divider-2: rgba(230, 230, 230, 1);
 
-  --font-family: "Vazirmatn", sans-serif;
+  --color-primary-dark: #a82724;
+  --color-primary-soft: rgba(229, 48, 63, 0.1);
+  --color-text-2: #606060;
+  --color-text-muted: rgba(20, 20, 20, 0.4);
+  --color-page-bg: #f2f2f2;
+
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 1.6rem;
+  --radius-xl: 2rem;
+  --radius-pill: 4rem;
+
+  --font-family: "Vazirmatn", "Tahoma", ui-sans-serif, system-ui, sans-serif;
 }
