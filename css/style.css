@@ -1,6 +1,10 @@
 /* Base */
 body {
   font-family: var(--font-family);
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-page-bg);
+  padding: 1.2rem;
 }
 
 /* Layout */
@@ -13,22 +17,28 @@ body {
 
 .container {
   width: 95%;
+  max-width: 1300px;
+  min-width: 0;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10rem;
+  align-items: stretch;
+  gap: 2rem;
+  padding: 1.6rem 1.2rem;
+  background: var(--color-white);
   border: 1.5px solid var(--color-divider);
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 }
 
 /* User Data Section */
 .shopping-cart__user-data {
-  width: 98%;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4rem;
-  padding: 2rem;
+  align-items: stretch;
+  gap: 2.8rem;
+  padding: 0.8rem;
 }
 
 .shopping-cart__title {
@@ -37,110 +47,124 @@ body {
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--color-text);
-  position: relative;
-}
-
-.shopping-cart__title::after {
-  content: "";
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-divider);
-  position: absolute;
-  top: 6rem;
-  right: 0;
+  /* خط جداکننده به‌جای ::after با آفست ثابت — با شکستن متن جابه‌جا نمی‌شود */
+  padding-bottom: 1.6rem;
+  border-bottom: 2px solid var(--color-divider);
 }
 
 /* Section Titles */
 .shopping-cart__section-title {
-  width: 100%;
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--color-text);
-  position: relative;
+  min-width: 0;
 }
 
-.shopping-cart__section-title--address::after {
-  content: "+ انتخاب آدرس";
+/* سرِ بخش: عنوان + دکمه/نشان کنارش */
+.shopping-cart__section-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.shopping-cart__section-head--shipping {
+  padding-bottom: 1.2rem;
+  border-bottom: 2px solid var(--color-divider);
+}
+
+/* «انتخاب آدرس» — قبلاً متنِ داخل content: بود و انتخاب/خوانده نمی‌شد */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--color-primary);
-  position: absolute;
-  top: 20%;
-  right: 70%;
+  white-space: nowrap;
+  transition: background 0.2s ease;
 }
 
-.shopping-cart__section-title--shipping::before {
-  content: "3 محصول در سبد خرید";
-  font-size: 1rem;
+.link-btn:hover {
+  background: var(--color-primary-soft);
+}
+
+.link-btn__icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* نشان سبد خرید — این هم قبلاً content: بود */
+.cart-badge {
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--color-primary);
-  position: absolute;
-  background: rgba(229, 48, 63, 0.1);
+  background: var(--color-primary-soft);
   border-radius: 3.2rem;
-  padding: 0.5rem 1rem;
-  top: 10%;
-  right: 60%;
-}
-
-.shopping-cart__section-title--shipping::after {
-  content: "";
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-divider);
-  position: absolute;
-  top: 4rem;
-  right: 0;
+  padding: 0.5rem 1.4rem;
+  white-space: nowrap;
 }
 
 /* Receiver */
 .shopping-cart__receiver {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 1.5rem;
 }
 
 /* Address */
 .shopping-cart__address {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 1rem;
 }
 
 /* Shipping */
 .shopping-cart__shipping {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4rem;
+  align-items: stretch;
+  gap: 1.6rem;
 }
 
 /* Shared Form Styles */
 .box {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 2rem;
 }
 
 .item {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 2rem;
 }
 
 .field {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 1.5rem;
 }
 
@@ -155,179 +179,288 @@ body {
 .field input,
 .field select {
   width: 100%;
+  min-width: 0;
   background: var(--color-bg);
-  border-radius: 4rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
   padding: 1rem 1.6rem;
-  direction: rtl;
+  min-height: 4.8rem;
+  font-size: 1.4rem;
+  color: var(--color-text);
   text-align: right;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+/* ورودی بومی عرض ذاتی دارد؛ صفر کردنش ستون فلکس را نمی‌ترکاند */
+.field input,
+.field select,
+.field textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* سلکت: فلش سیستم حذف و فلش خودمان در سمت چپِ بصری (RTL) */
+.field select {
+  cursor: pointer;
+  padding-left: 4.4rem;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23606060' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: left 1.6rem center;
+  background-size: 1.8rem 1.8rem;
+}
+
+.field select::-ms-expand {
+  display: none;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-divider-2);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-white);
 }
 
 .field textarea {
   width: 100%;
+  min-width: 0;
   background: var(--color-bg);
-  border-radius: 1rem;
-  padding: 1rem 1.6rem;
-  direction: rtl;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.6rem;
   text-align: right;
-  min-height: 15rem;
-  resize: none;
+  font-size: 1.4rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  min-height: 10rem;
+  resize: vertical;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 /* Shipping Options */
 .shipping-options {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  direction: rtl;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
 }
 
 .option {
-  flex: 1;
+  min-width: 0;
   cursor: pointer;
 }
 
-.option input {
+.option__input {
   display: none;
 }
 
-.content {
+.option__content {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.4rem 1.8rem;
-  border-radius: 5rem;
-  background: #fff;
-  transition: all 0.2s ease;
-  gap: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-bg);
+  transition: border-color 0.2s ease, background 0.2s ease;
+  gap: 1.2rem;
+  min-width: 0;
 }
 
-.option input:checked + .content {
-  border: 1px solid var(--color-primary);
+.option:hover .option__content {
+  border-color: var(--color-divider-2);
 }
 
-.check {
+.option__input:checked + .option__content {
+  background: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+/* رادیو با display:none پنهان است، پس فوکوس باید روی کارت دیده شود */
+.option__input:focus-visible + .option__content {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.option__check {
   width: 2.2rem;
   height: 2.2rem;
-  border: 1.5px solid #ccc;
-  border-radius: 4px;
+  border: 1.5px solid var(--color-text-2);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.option input:checked + .content .check {
-  background-color: #e53935;
-  border-color: #e53935;
+/* قبلاً #e53935 بود — قرمزی متفاوت از --color-primary روی همان کارت */
+.option__input:checked + .option__content .option__check {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
-.option input:checked + .content .check::after {
+.option__input:checked + .option__content .option__check::after {
   content: "✓";
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
+  color: var(--color-white);
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
-.title {
+.option__title {
   flex: 1;
+  min-width: 0;
   text-align: right;
   color: var(--color-text);
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.price {
+.option__price {
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--color-text);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Product Section */
 .shopping-cart__product {
-  width: 98%;
+  width: 100%;
+  min-width: 0;
   background: var(--color-bg);
-  border-radius: 1.6rem;
-  padding: 2rem;
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4rem;
+  align-items: stretch;
+  gap: 1.6rem;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-width: 0;
 }
 
 /* Product Item */
 .product-item {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
   align-items: center;
-  position: relative;
+  gap: 1.2rem;
+  /* خط جداکننده به‌جای ::after با آفست ثابت 12rem */
+  padding-bottom: 1.4rem;
+  border-bottom: 2px solid var(--color-divider);
 }
 
-.product-item::after {
-  content: "";
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-divider);
-  position: absolute;
-  top: 12rem;
+.product-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .product-item__img {
-  width: 30%;
+  width: clamp(7rem, 24vw, 11rem);
   aspect-ratio: 1;
+  flex-shrink: 0;
+  object-fit: contain;
   background-color: var(--color-white);
-  border-radius: 1.2rem;
+  border-radius: var(--radius-md);
   padding: 1rem;
 }
 
 .product-item__data {
-  width: 65%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+  align-items: stretch;
+  gap: 1.2rem;
 }
 
 .product-item__desc {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.8rem;
 }
 
-.product-item__desc span {
-  font-size: 1rem;
+/* کلاس به‌جای :nth-child — با افزودن یک span چیدمان نمی‌شکند */
+.product-item__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--color-text);
+  line-height: 1.7;
 }
 
-.product-item__desc span:nth-child(1) {
-  width: 55%;
+.product-item__volume {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .product-item__price {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
-.product-item__price span:nth-child(1) {
-  font-size: 1.2rem;
+.product-item__amount {
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--color-text);
+  white-space: nowrap;
 }
 
-.product-item__price span:nth-child(3) {
-  width: 3.5rem;
-  height: 3.5rem;
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.qty__btn {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-white);
+  border-radius: 50%;
+  padding: 0.9rem;
+  transition: background 0.15s ease;
+}
+
+.qty__btn:hover {
+  background: var(--color-primary-soft);
+}
+
+.qty__value {
+  width: 3.4rem;
+  height: 3.4rem;
   font-size: 1.2rem;
   font-weight: 600;
   display: flex;
@@ -335,37 +468,28 @@ body {
   align-items: center;
   color: var(--color-text);
   border: 2px solid var(--color-divider);
-  border-radius: 4rem;
-}
-
-.product-item__price img {
-  width: 3.5rem;
-  aspect-ratio: 1;
-  background: var(--color-white);
-  border-radius: 4rem;
-  padding: 1rem;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* Payment Summary */
 .payment-summary {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  row-gap: 2rem;
-  padding: 2rem;
+  row-gap: 1.4rem;
+  column-gap: 1rem;
+  padding: 1.6rem;
   background: var(--color-white);
-  border-radius: 1.6rem;
-  position: relative;
+  border-radius: var(--radius-lg);
+  min-width: 0;
 }
 
-.payment-summary::after {
-  content: "";
-  width: 95%;
-  height: 2px;
-  background-color: var(--color-divider);
-  position: absolute;
-  top: 9.5rem;
-  right: 1rem;
+/* خط جداکننده روی خودِ ردیف مجموع، به‌جای ::after با آفست ثابت 9.5rem */
+.payment-summary__label:last-of-type,
+.payment-summary__value--total {
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--color-divider);
 }
 
 .payment-summary__label {
@@ -378,7 +502,8 @@ body {
   justify-self: end;
   font-size: 1.4rem;
   font-weight: 400;
-  color: rgba(20, 20, 20, 0.4);
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .payment-summary__value--total {
@@ -390,63 +515,116 @@ body {
 /* Payment Gateway */
 .payment-gateway {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 1rem;
-  padding: 2rem;
+  padding: 1.4rem;
   background: var(--color-white);
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
+}
+
+.payment-gateway img {
+  flex-shrink: 0;
+  width: 4rem;
 }
 
 .payment-gateway span {
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 400;
+  line-height: 1.7;
+  min-width: 0;
+}
+
+.payment-gateway strong {
+  font-weight: 700;
 }
 
 /* Button */
 .shopping-cart__btn {
   width: 100%;
+  min-height: 5.2rem;
   padding: 1rem;
   display: flex;
   justify-content: center;
   align-items: center;
   background: var(--color-primary);
   color: var(--color-white);
-  border-radius: 4.4rem;
+  border-radius: var(--radius-pill);
   font-size: 1.6rem;
   font-weight: 600;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.shopping-cart__btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.shopping-cart__btn:active {
+  transform: translateY(1px);
 }
 
 /* Responsive */
-@media screen and (min-width: 768px) {
+
+/* ---- 560px: ردیف‌های فرم و گزینه‌های ارسال دو ستونه می‌شوند ---- */
+@media screen and (min-width: 560px) {
+  body {
+    padding: 2rem;
+  }
+
   .container {
+    padding: 2.4rem 2rem;
+    gap: 2.4rem;
+  }
+
+  .shopping-cart__receiver .box,
+  .shopping-cart__address .item {
     flex-direction: row;
+    gap: 1.2rem;
   }
 
-  .shopping-cart__user-data {
-    width: 70%;
-    gap: 7rem;
-  }
-
-  .shopping-cart__product {
-    width: 25%;
-  }
-
-  .shopping-cart__receiver .box {
-    flex-direction: row;
-    justify-content: space-evenly;
-  }
-
-  .shopping-cart__receiver .box .field {
-    width: 45%;
-  }
-
-  .shopping-cart__address .box .item {
-    flex-direction: row;
+  .shopping-cart__receiver .box > .field,
+  .shopping-cart__address .item > .field {
+    flex: 1;
+    min-width: 0;
   }
 
   .shipping-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- 992px: چیدمان دو ستونه — فرم سمت راست، خلاصه‌ی چسبان سمت چپ ---- */
+@media screen and (min-width: 992px) {
+  .container {
     flex-direction: row;
+    align-items: flex-start;
+    padding: 3.2rem 2.8rem;
+  }
+
+  .shopping-cart__user-data {
+    flex: 1;
+    min-width: 0;
+    gap: 2.4rem;
+  }
+
+  .shopping-cart__product {
+    width: 40rem;
+    flex-shrink: 0;
+    position: sticky;
+    top: 2.4rem;
+  }
+}
+
+/* ---- 1200px: ستون کناری پهن‌تر ---- */
+@media screen and (min-width: 1200px) {
+  .container {
+    gap: 2.8rem;
+    padding: 3.6rem 3.2rem;
+  }
+
+  .shopping-cart__product {
+    width: 44rem;
+    padding: 2.4rem;
   }
 }

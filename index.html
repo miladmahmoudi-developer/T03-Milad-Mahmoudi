@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeawaz | Shopping Cart</title>
+    <title>اطلاعات کاربری - تسویه حساب</title>
     <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="./css/fonts.css">
     <link rel="stylesheet" href="./css/variables.css">
@@ -14,7 +14,7 @@
 <body>
 
     <!-- Shopping Cart Section -->
-    <section class="shopping-cart">
+    <main class="shopping-cart" aria-label="اطلاعات کاربری و خلاصه خرید">
         <div class="container">
 
             <!-- User Data -->
@@ -40,7 +40,13 @@
 
                 <!-- Delivery Address -->
                 <div class="shopping-cart__address">
-                    <h2 class="shopping-cart__section-title shopping-cart__section-title--address">آدرس تحویل</h2>
+                    <div class="shopping-cart__section-head">
+                        <h2 class="shopping-cart__section-title">آدرس تحویل</h2>
+                        <button type="button" class="link-btn">
+                            <span class="link-btn__icon" aria-hidden="true">+</span>
+                            انتخاب آدرس
+                        </button>
+                    </div>
 
                     <div class="box">
                         <div class="item">
@@ -88,25 +94,27 @@
 
                 <!-- Shipping Method -->
                 <div class="shopping-cart__shipping">
-                    <h2 class="shopping-cart__section-title shopping-cart__section-title--shipping">انتخاب نحوه ارسال
-                    </h2>
+                    <div class="shopping-cart__section-head shopping-cart__section-head--shipping">
+                        <h2 class="shopping-cart__section-title">انتخاب نحوه ارسال</h2>
+                        <span class="cart-badge">۳ محصول در سبد خرید</span>
+                    </div>
 
                     <div class="shipping-options">
                         <label class="option">
-                            <input type="radio" name="shipping" value="tipax" checked>
-                            <div class="content">
-                                <span class="check"></span>
-                                <span class="title">تیپاکس با بیمه (۱ تا ۳ روز کاری)</span>
-                                <span class="price">۴۵,۰۰۰ تومان</span>
+                            <input class="option__input" type="radio" name="shipping" value="tipax" checked>
+                            <div class="option__content">
+                                <span class="option__check" aria-hidden="true"></span>
+                                <span class="option__title">تیپاکس با بیمه (۱ تا ۳ روز کاری)</span>
+                                <span class="option__price">۴۵,۰۰۰ تومان</span>
                             </div>
                         </label>
 
                         <label class="option">
-                            <input type="radio" name="shipping" value="pishtaz">
-                            <div class="content">
-                                <span class="check"></span>
-                                <span class="title">پست پیشتاز (۲ تا ۵ روز کاری)</span>
-                                <span class="price">۸۰,۰۰۰ تومان</span>
+                            <input class="option__input" type="radio" name="shipping" value="pishtaz">
+                            <div class="option__content">
+                                <span class="option__check" aria-hidden="true"></span>
+                                <span class="option__title">پست پیشتاز (۲ تا ۵ روز کاری)</span>
+                                <span class="option__price">۸۰,۰۰۰ تومان</span>
                             </div>
                         </label>
                     </div>
@@ -114,64 +122,85 @@
             </div>
 
             <!-- Product Details & Payment -->
-            <div class="shopping-cart__product">
-                <h2 class="shopping-cart__title">اطلاعات خرید</h2>
+            <aside class="shopping-cart__product" aria-labelledby="purchase-title">
+                <h2 class="shopping-cart__title" id="purchase-title">اطلاعات خرید</h2>
 
-                <!-- Product Item -->
-                <div class="product-item">
-                    <img class="product-item__img" src="assets/images/pr1.png" alt="">
-                    <div class="product-item__data">
-                        <div class="product-item__desc">
-                            <span>Hugo Just Different هوگو بوس جاست دیفرنت</span>
-                            <span>۱۰۰ میل</span>
+                <!-- Product Items -->
+                <ul class="product-list">
+                    <li class="product-item">
+                        <img class="product-item__img" src="assets/images/pr1.png"
+                            alt="هوگو بوس جاست دیفرنت">
+                        <div class="product-item__data">
+                            <div class="product-item__desc">
+                                <span class="product-item__name">Hugo Just Different هوگو بوس جاست دیفرنت</span>
+                                <span class="product-item__volume">۱۰۰ میل</span>
+                            </div>
+                            <div class="product-item__price">
+                                <span class="product-item__amount">۱,۵۵۰,۰۰۰ تومان</span>
+                                <div class="qty">
+                                    <button type="button" class="qty__btn" aria-label="افزودن">
+                                        <img src="assets/icons/add.svg" alt="">
+                                    </button>
+                                    <span class="qty__value">۱</span>
+                                    <button type="button" class="qty__btn" aria-label="حذف محصول">
+                                        <img src="assets/icons/trash.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="product-item__price">
-                            <span>1,550,000تومان</span>
-                            <img src="assets/icons/add.svg" alt="">
-                            <span>1</span>
-                            <img src="assets/icons/trash.svg" alt="">
-                        </div>
-                    </div>
-                </div>
+                    </li>
 
-                <!-- Product Item -->
-                <div class="product-item">
-                    <img class="product-item__img" src="assets/images/pr1.png" alt="">
-                    <div class="product-item__data">
-                        <div class="product-item__desc">
-                            <span>Hugo Just Different هوگو بوس جاست دیفرنت</span>
-                            <span>۱۰۰ میل</span>
+                    <li class="product-item">
+                        <img class="product-item__img" src="assets/images/pr1.png"
+                            alt="هوگو بوس جاست دیفرنت">
+                        <div class="product-item__data">
+                            <div class="product-item__desc">
+                                <span class="product-item__name">Hugo Just Different هوگو بوس جاست دیفرنت</span>
+                                <span class="product-item__volume">۱۰۰ میل</span>
+                            </div>
+                            <div class="product-item__price">
+                                <span class="product-item__amount">۱,۵۵۰,۰۰۰ تومان</span>
+                                <div class="qty">
+                                    <button type="button" class="qty__btn" aria-label="افزودن">
+                                        <img src="assets/icons/add.svg" alt="">
+                                    </button>
+                                    <span class="qty__value">۱</span>
+                                    <button type="button" class="qty__btn" aria-label="حذف محصول">
+                                        <img src="assets/icons/trash.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="product-item__price">
-                            <span>1,550,000تومان</span>
-                            <img src="assets/icons/add.svg" alt="">
-                            <span>1</span>
-                            <img src="assets/icons/trash.svg" alt="">
-                        </div>
-                    </div>
-                </div>
+                    </li>
 
-                <!-- Product Item -->
-                <div class="product-item">
-                    <img class="product-item__img" src="assets/images/pr1.png" alt="">
-                    <div class="product-item__data">
-                        <div class="product-item__desc">
-                            <span>Hugo Just Different هوگو بوس جاست دیفرنت</span>
-                            <span>۱۰۰ میل</span>
+                    <li class="product-item">
+                        <img class="product-item__img" src="assets/images/pr1.png"
+                            alt="هوگو بوس جاست دیفرنت">
+                        <div class="product-item__data">
+                            <div class="product-item__desc">
+                                <span class="product-item__name">Hugo Just Different هوگو بوس جاست دیفرنت</span>
+                                <span class="product-item__volume">۱۰۰ میل</span>
+                            </div>
+                            <div class="product-item__price">
+                                <span class="product-item__amount">۱,۵۵۰,۰۰۰ تومان</span>
+                                <div class="qty">
+                                    <button type="button" class="qty__btn" aria-label="افزودن">
+                                        <img src="assets/icons/add.svg" alt="">
+                                    </button>
+                                    <span class="qty__value">۱</span>
+                                    <button type="button" class="qty__btn" aria-label="حذف محصول">
+                                        <img src="assets/icons/trash.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="product-item__price">
-                            <span>1,550,000تومان</span>
-                            <img src="assets/icons/add.svg" alt="">
-                            <span>1</span>
-                            <img src="assets/icons/trash.svg" alt="">
-                        </div>
-                    </div>
-                </div>
+                    </li>
+                </ul>
 
                 <!-- Payment Summary -->
                 <div class="payment-summary">
                     <span class="payment-summary__label">خرید شما:</span>
-                    <span class="payment-summary__value">۸,۴۵۰,۰۰۰ تومان</span>
+                    <span class="payment-summary__value">۱,۴۵۰,۰۰۰ تومان</span>
 
                     <span class="payment-summary__label">هزینه ارسال:</span>
                     <span class="payment-summary__value">۰ تومان</span>
@@ -182,15 +211,16 @@
 
                 <!-- Payment Gateway -->
                 <div class="payment-gateway">
-                    <img src="assets/images/peymentlogo.png" alt="">
-                    <span>پرداخت با کارت‌های عضو شتاب از طریق درگاه زیبال</span>
+                    <img src="assets/images/peymentlogo.png" alt="درگاه پرداخت زیبال">
+                    <span>پرداخت با کارت‌های عضو شتاب از طریق
+                        <strong>درگاه زیبال</strong></span>
                 </div>
 
-                <a class="shopping-cart__btn" href="">پرداخت و خرید محصول</a>
-            </div>
+                <button type="button" class="shopping-cart__btn">پرداخت و خرید محصول</button>
+            </aside>
 
         </div>
-    </section>
+    </main>
 
 </body>
 
